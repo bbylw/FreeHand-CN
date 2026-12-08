@@ -1,0 +1,270 @@
+/* ==========================================================================
+   Freehand Design Tokens — Uncaged Atelier × Luminous Prism
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+
+  --fh-spectrum: linear-gradient(
+    90deg,
+    #ff8a2a 0%,
+    #ff4a4a 22%,
+    #ff4d8d 42%,
+    #d43dd0 58%,
+    #7a4dff 76%,
+    #3a78ff 100%
+  );
+
+  --bg-page-light: #fafbfc;
+  --bg-page-dark: #0b0b0c;
+
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #131418;
+
+  --bg-elevated-light: #f3f5f8;
+  --bg-elevated-dark: #1a1c23;
+
+  --grid-line-light: #e6edf7;
+  --grid-line-dark: #171a21;
+
+  --ink-primary-light: #181a1f;
+  --ink-primary-dark: #f3f4f6;
+
+  --ink-secondary-light: #4f5664;
+  --ink-secondary-dark: #a6adb9;
+
+  --ink-muted-light: #646c7a;
+  --ink-muted-dark: #88909f;
+
+  --border-subtle-light: #dce2ec;
+  --border-subtle-dark: #262a34;
+
+  --border-strong-light: #bfc8d6;
+  --border-strong-dark: #3a4050;
+
+  --accent-brand-light: #d92a5e;
+  --accent-brand-dark: #ff5e8e;
+
+  --cage-red-light: #d92638;
+  --cage-red-dark: #ff6b78;
+
+  --hl-mark-light: #ffe872;
+  --hl-mark-dark: rgb(255 214 102 / 0.22);
+
+  --accent-blue-light: #2563eb;
+  --accent-blue-dark: #6095ff;
+
+  --accent-amber-light: #b45309;
+  --accent-amber-dark: #fbbf24;
+
+  --accent-emerald-light: #047857;
+  --accent-emerald-dark: #34d399;
+
+  --surface-tint-rose-light: rgb(217 42 94 / 0.08);
+  --surface-tint-rose-dark: rgb(255 94 142 / 0.12);
+
+  --surface-tint-amber-light: rgb(217 119 6 / 0.09);
+  --surface-tint-amber-dark: rgb(251 191 36 / 0.12);
+
+  --surface-tint-blue-light: rgb(37 99 235 / 0.08);
+  --surface-tint-blue-dark: rgb(96 149 255 / 0.12);
+
+  --scrollbar-track-light: #fafbfc;
+  --scrollbar-track-dark: #0b0b0c;
+  --scrollbar-thumb-light: #9c6d82;
+  --scrollbar-thumb-dark: #8d5b73;
+
+  --shadow-surface-light:
+    0px 0px 0px 1px oklch(0 0 0 / 0.06), 0px 1px 2px -1px oklch(0 0 0 / 0.06),
+    0px 2px 6px 0px oklch(0 0 0 / 0.04);
+  --shadow-surface-dark: 0 0 0 1px oklch(1 0 0 / 0.08), 0 8px 24px -8px oklch(0 0 0 / 0.45);
+
+  --shadow-surface-hover-light:
+    0px 0px 0px 1px oklch(0 0 0 / 0.09), 0px 2px 4px -1px oklch(0 0 0 / 0.08),
+    0px 4px 10px 0px oklch(0 0 0 / 0.06);
+  --shadow-surface-hover-dark: 0 0 0 1px oklch(1 0 0 / 0.14), 0 12px 28px -8px oklch(0 0 0 / 0.55);
+
+  --image-outline-light: oklch(0 0 0 / 0.1);
+  --image-outline-dark: oklch(1 0 0 / 0.1);
+
+  --bg-page: var(--bg-page-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-elevated: var(--bg-elevated-light);
+  --grid-line: var(--grid-line-light);
+  --ink-primary: var(--ink-primary-light);
+  --ink-secondary: var(--ink-secondary-light);
+  --ink-muted: var(--ink-muted-light);
+  --border-subtle: var(--border-subtle-light);
+  --border-strong: var(--border-strong-light);
+  --accent-brand: var(--accent-brand-light);
+  --cage-red: var(--cage-red-light);
+  --hl-mark: var(--hl-mark-light);
+  --accent-blue: var(--accent-blue-light);
+  --accent-amber: var(--accent-amber-light);
+  --accent-emerald: var(--accent-emerald-light);
+  --surface-tint-rose: var(--surface-tint-rose-light);
+  --surface-tint-amber: var(--surface-tint-amber-light);
+  --surface-tint-blue: var(--surface-tint-blue-light);
+  --scrollbar-track: var(--scrollbar-track-light);
+  --scrollbar-thumb: var(--scrollbar-thumb-light);
+  --shadow-surface: var(--shadow-surface-light);
+  --shadow-surface-hover: var(--shadow-surface-hover-light);
+  --image-outline: var(--image-outline-light);
+
+  @media (prefers-color-scheme: dark) {
+    --bg-page: var(--bg-page-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-elevated: var(--bg-elevated-dark);
+    --grid-line: var(--grid-line-dark);
+    --ink-primary: var(--ink-primary-dark);
+    --ink-secondary: var(--ink-secondary-dark);
+    --ink-muted: var(--ink-muted-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --border-strong: var(--border-strong-dark);
+    --accent-brand: var(--accent-brand-dark);
+    --cage-red: var(--cage-red-dark);
+    --hl-mark: var(--hl-mark-dark);
+    --accent-blue: var(--accent-blue-dark);
+    --accent-amber: var(--accent-amber-dark);
+    --accent-emerald: var(--accent-emerald-dark);
+    --surface-tint-rose: var(--surface-tint-rose-dark);
+    --surface-tint-amber: var(--surface-tint-amber-dark);
+    --surface-tint-blue: var(--surface-tint-blue-dark);
+    --scrollbar-track: var(--scrollbar-track-dark);
+    --scrollbar-thumb: var(--scrollbar-thumb-dark);
+    --shadow-surface: var(--shadow-surface-dark);
+    --shadow-surface-hover: var(--shadow-surface-hover-dark);
+    --image-outline: var(--image-outline-dark);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-page: light-dark(var(--bg-page-light), var(--bg-page-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-elevated: light-dark(var(--bg-elevated-light), var(--bg-elevated-dark));
+    --grid-line: light-dark(var(--grid-line-light), var(--grid-line-dark));
+    --ink-primary: light-dark(var(--ink-primary-light), var(--ink-primary-dark));
+    --ink-secondary: light-dark(var(--ink-secondary-light), var(--ink-secondary-dark));
+    --ink-muted: light-dark(var(--ink-muted-light), var(--ink-muted-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --accent-brand: light-dark(var(--accent-brand-light), var(--accent-brand-dark));
+    --cage-red: light-dark(var(--cage-red-light), var(--cage-red-dark));
+    --hl-mark: light-dark(var(--hl-mark-light), var(--hl-mark-dark));
+    --accent-blue: light-dark(var(--accent-blue-light), var(--accent-blue-dark));
+    --accent-amber: light-dark(var(--accent-amber-light), var(--accent-amber-dark));
+    --accent-emerald: light-dark(var(--accent-emerald-light), var(--accent-emerald-dark));
+    --surface-tint-rose: light-dark(var(--surface-tint-rose-light), var(--surface-tint-rose-dark));
+    --surface-tint-amber: light-dark(
+      var(--surface-tint-amber-light),
+      var(--surface-tint-amber-dark)
+    );
+    --surface-tint-blue: light-dark(var(--surface-tint-blue-light), var(--surface-tint-blue-dark));
+    --scrollbar-track: light-dark(var(--scrollbar-track-light), var(--scrollbar-track-dark));
+    --scrollbar-thumb: light-dark(var(--scrollbar-thumb-light), var(--scrollbar-thumb-dark));
+    --shadow-surface: light-dark(var(--shadow-surface-light), var(--shadow-surface-dark));
+    --shadow-surface-hover: light-dark(
+      var(--shadow-surface-hover-light),
+      var(--shadow-surface-hover-dark)
+    );
+    --image-outline: light-dark(var(--image-outline-light), var(--image-outline-dark));
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* 严格 2 个字体家族 */
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* 严格 3 档正文刻度（Hero h1 与导航品牌除外） */
+  --text-h2: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  accent-color: var(--accent-brand);
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+/* 内部可滚动容器轨道与自身表面背景对齐 */
+.table-wrapper,
+.site-menu-popover,
+.mwg-dialog,
+.mwg-drawer {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--bg-surface);
+}
+
+/* 响应高对比度偏好 */
+@media (prefers-contrast: more) {
+  :root {
+    --scrollbar-thumb-light: #181a1f;
+    --scrollbar-track-light: #ffffff;
+    --scrollbar-thumb-dark: #f3f4f6;
+    --scrollbar-track-dark: #0b0b0c;
+    scrollbar-width: auto;
+  }
+}
+
+@supports not (scrollbar-color: auto) {
+  :root,
+  pre,
+  .table-wrapper,
+  .site-menu-popover,
+  .mwg-dialog,
+  .mwg-drawer {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+.show-in-dark {
+  display: none;
+}
+.show-in-light {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .show-in-dark {
+    display: block;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .show-in-light {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .show-in-dark {
+  display: block;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .show-in-light {
+  display: none;
+}
+
+.code-surface,
+.code-surface pre {
+  color-scheme: only dark;
+  background-color: #0e1015;
+  color: #e5e7eb;
+  accent-color: #ff5e8e;
+  scrollbar-width: thin;
+  scrollbar-color: #475063 #0e1015;
+  border-color: #252936;
+}

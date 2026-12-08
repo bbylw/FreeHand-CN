@@ -1,0 +1,578 @@
+/* ==========================================================================
+   Modern Web Guidance Core Patterns
+   包含：顶部阅读进度条、原生 Dialog 顶层动画、Popover 导航、容器查询响应式表、
+        Accessible Tabs、平滑 Details 手风琴、Content-Visibility、View Transitions。
+   ========================================================================== */
+
+/* 1. 无障碍辅助工具类与焦点规范 */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 2px solid var(--accent-brand);
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+:where(a:any-link, button, summary, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 2px;
+}
+
+/* 交互目标最小可点击尺寸 */
+:where(button, a[role="button"], .nav-link, .tab-btn) {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+@media (pointer: coarse) {
+  :where(button, .nav-link, .tab-btn) {
+    min-block-size: 40px;
+  }
+}
+
+/* 精确按压反馈与防触摸灰闪 */
+.pressable {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pressable {
+    transition-property: scale;
+    transition-duration: 150ms;
+    transition-timing-function: ease-out;
+  }
+
+  .pressable:not(:disabled):active {
+    scale: 0.96;
+  }
+}
+
+/* 2. 顶部阅读进度条（优先原生 Scroll-Driven Animation） */
+.scroll-progress {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  z-index: 60;
+  background: var(--fh-spectrum);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes mwg-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress {
+      animation: mwg-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* 3. 原生 Modal <dialog> 顶层进出场动画与防背景滚动链 */
+dialog.mwg-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.28);
+  max-inline-size: min(40rem, calc(100dvw - 2rem));
+  inline-size: 100%;
+  max-block-size: min(82dvh, 42rem);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.mwg-dialog {
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.mwg-dialog {
+    transition-duration: 0.08s;
+  }
+}
+
+dialog.mwg-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.mwg-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+
+    @starting-style {
+      transform: translateY(-8px) scale(0.97);
+    }
+  }
+}
+
+dialog.mwg-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.mwg-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.mwg-dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(6 8 14 / 0.56);
+  backdrop-filter: blur(4px);
+
+  @starting-style {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* 4. 移动端文档导航抽屉 Dialog */
+dialog.mwg-drawer {
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-inline-size: min(20rem, 84dvw);
+  inline-size: 100%;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  border-inline-end: 1px solid var(--border-subtle);
+  box-shadow: 16px 0 48px rgb(0 0 0 / 0.24);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.24s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.mwg-drawer {
+    transform: translateX(-100%);
+  }
+}
+
+dialog.mwg-drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.mwg-drawer[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(0);
+
+    @starting-style {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+dialog.mwg-drawer:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.mwg-drawer::backdrop {
+  background-color: rgb(6 8 14 / 0);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.24s;
+  transition-behavior: allow-discrete;
+}
+
+dialog.mwg-drawer[open]:where(:not([data-closing]))::backdrop {
+  background-color: rgb(6 8 14 / 0.5);
+
+  @starting-style {
+    background-color: rgb(6 8 14 / 0);
+  }
+}
+
+/* 5. 响应式导航栏与 Popover 菜单 */
+.site-header .menu-button {
+  anchor-name: --menu-button;
+}
+
+.site-header .site-menu-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(82dvw, 20rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 5.5rem);
+  margin-block-start: 0.5rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  box-shadow:
+    var(--shadow-surface),
+    0 18px 48px rgb(0 0 0 / 0.22);
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+.site-menu-popover:is(:popover-open, .\:popover-open) {
+  display: grid;
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: 0;
+  border-block-end: 2px solid var(--accent-brand);
+}
+
+@media (forced-colors: active) {
+  .nav-link[aria-current="page"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+/* 6. 容器查询响应式表格 */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border-radius: 0.875rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.mwg-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.925rem;
+  line-height: 1.5;
+}
+
+.mwg-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--bg-elevated);
+  color: var(--ink-primary);
+  font-weight: 600;
+  text-align: start;
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.mwg-table tbody th,
+.mwg-table tbody td {
+  padding: 0.75rem 1rem;
+  border-block-end: 1px solid var(--border-subtle);
+  vertical-align: top;
+}
+
+.mwg-table tbody tr:last-child th,
+.mwg-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.mwg-table tbody th {
+  text-align: start;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--bg-surface);
+}
+
+@media (hover: hover) {
+  .mwg-table tbody tr {
+    transition-property: background-color;
+    transition-duration: 100ms;
+    transition-timing-function: ease-out;
+  }
+
+  .mwg-table tbody tr:hover td,
+  .mwg-table tbody tr:hover th {
+    background: var(--bg-elevated);
+  }
+}
+
+@container (width < 640px) {
+  .mwg-table,
+  .mwg-table thead,
+  .mwg-table tbody,
+  .mwg-table tr,
+  .mwg-table th,
+  .mwg-table td {
+    display: block;
+  }
+
+  .mwg-table thead {
+    display: none;
+  }
+
+  .mwg-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    background: var(--bg-surface);
+  }
+
+  .mwg-table tbody th {
+    background: var(--bg-elevated);
+    border-block-end: 1px solid var(--border-subtle);
+    padding: 0.625rem 0.875rem;
+  }
+
+  .mwg-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0.875rem;
+    text-align: end;
+  }
+
+  .mwg-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: var(--ink-secondary);
+    text-align: start;
+    flex-shrink: 0;
+  }
+}
+
+/* 7. Accessible Tabs (含边缘渐隐滚动与下划线指示) */
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.mwg-tablist {
+  display: flex;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  border-block-end: 1px solid var(--border-subtle);
+  --fade-size: 2.25rem;
+}
+
+.mwg-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes mwg-reveal-fade-start {
+    to {
+      --fade-start: var(--fade-size);
+    }
+  }
+  @keyframes mwg-hide-fade-end {
+    from {
+      --fade-end: var(--fade-size);
+    }
+  }
+  .mwg-tablist {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+    animation:
+      mwg-reveal-fade-start linear both,
+      mwg-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 var(--fade-size),
+      calc(100% - var(--fade-size)) 100%;
+  }
+}
+
+.mwg-tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  padding: 0.625rem 1rem;
+  font-size: 0.925rem;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.mwg-tab-btn:hover {
+  color: var(--ink-primary);
+}
+
+.mwg-tab-btn[aria-selected="true"] {
+  color: var(--ink-primary);
+}
+
+.mwg-tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.25rem 0;
+  border-block-end: 2px solid var(--accent-brand);
+}
+
+@media (forced-colors: active) {
+  .mwg-tab-btn[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+/* tabpanel 外层不设 padding/border/background，避免 hidden="until-found" 出现空白条 */
+
+/* 8. 原生 <details> 手风琴平滑展开与标记旋转 */
+.mwg-accordion details {
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.mwg-accordion details:last-child {
+  border-block-end: 0;
+}
+
+.mwg-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 0.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--ink-primary);
+  user-select: none;
+}
+
+.mwg-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.mwg-accordion summary::before {
+  content: "";
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  flex-shrink: 0;
+  background-color: var(--accent-brand);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.mwg-accordion details[open] > summary::before {
+  rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mwg-accordion summary::before {
+    transition: rotate 0.2s ease;
+  }
+}
+
+.mwg-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.mwg-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mwg-accordion details::details-content {
+    transition-property: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* 9. 离屏长区块延迟渲染 */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 540px;
+}
+
+/* 10. View Transitions 无障碍减弱动态 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

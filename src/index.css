@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/mwg.css";
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    background-color: var(--bg-page);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink-primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.prism-text {
+  background: var(--fh-spectrum);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-prism-wash {
+  background:
+    radial-gradient(62% 48% at 50% 0%, rgb(255 138 42 / 0.14) 0%, transparent 72%),
+    radial-gradient(50% 44% at 22% 8%, rgb(255 77 141 / 0.1) 0%, transparent 70%),
+    radial-gradient(50% 44% at 78% 8%, rgb(58 120 255 / 0.11) 0%, transparent 70%);
+}
+
+.prism-border-top {
+  position: relative;
+}
+
+.prism-border-top::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 3px;
+  background: var(--fh-spectrum);
+  border-start-start-radius: inherit;
+  border-start-end-radius: inherit;
+}
+
+.lab-card {
+  background-color: var(--bg-surface);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-surface);
+  border-radius: 1rem;
+}
+
+.lab-card-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-surface);
+  border-radius: 0.875rem;
+  transition-property: box-shadow, background-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  a.lab-card-elevated:hover {
+    box-shadow: var(--shadow-surface-hover);
+  }
+}
+
+.content-image {
+  outline: 1px solid var(--image-outline);
+  outline-offset: -1px;
+}
+
+.section-h2 {
+  font-size: var(--text-h2);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+
+.hl-mark {
+  background: linear-gradient(transparent 58%, var(--hl-mark) 58%);
+  padding-inline: 0.12em;
+}
